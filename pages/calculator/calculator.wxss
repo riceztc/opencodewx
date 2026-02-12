@@ -1,0 +1,148 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #b8b8b8 0%, #a8a8a8 100%);
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.display-screen {
+  background: linear-gradient(145deg, #7d8f5a, #5e6d46);
+  border-radius: 20rpx;
+  box-shadow: 
+    inset 8rpx 8rpx 16rpx #4a5a36,
+    inset -8rpx -8rpx 16rpx #8a9a6a;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  min-height: 200rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.expression {
+  color: #2a2a2a;
+  font-size: 36rpx;
+  text-align: right;
+  min-height: 50rpx;
+  word-break: break-all;
+  opacity: 0.8;
+}
+
+.result {
+  color: #1a1a1a;
+  font-size: 72rpx;
+  font-weight: bold;
+  text-align: right;
+  margin-top: 20rpx;
+  word-break: break-all;
+}
+
+.keypad {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.scientific-row {
+  margin-bottom: 10rpx;
+}
+
+.calc-btn {
+  flex: 1;
+  height: 100rpx;
+  border: none;
+  border-radius: 20rpx;
+  font-size: 40rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.1s ease;
+}
+
+.calc-btn::after {
+  border: none;
+}
+
+/* 数字按钮 - 浅色凸起 */
+.number-btn {
+  background: linear-gradient(145deg, #e8e8e8, #c4c4c4);
+  box-shadow: 
+    6rpx 6rpx 12rpx #999999,
+    -6rpx -6rpx 12rpx #ffffff;
+  color: #333;
+}
+
+.number-btn:active {
+  box-shadow: 
+    inset 4rpx 4rpx 8rpx #999999,
+    inset -4rpx -4rpx 8rpx #ffffff;
+}
+
+/* 运算符按钮 - 橙色 */
+.operator-btn {
+  background: linear-gradient(145deg, #ffa726, #f57c00);
+  box-shadow: 
+    6rpx 6rpx 12rpx #cc7a00,
+    -6rpx -6rpx 12rpx #ffcc80;
+  color: #fff;
+}
+
+.operator-btn:active {
+  box-shadow: 
+    inset 4rpx 4rpx 8rpx #cc7a00,
+    inset -4rpx -4rpx 8rpx #ffcc80;
+}
+
+/* 功能按钮 - 蓝色 */
+.func-btn {
+  background: linear-gradient(145deg, #42a5f5, #1976d2);
+  box-shadow: 
+    6rpx 6rpx 12rpx #1565c0,
+    -6rpx -6rpx 12rpx #64b5f6;
+  color: #fff;
+  font-size: 32rpx;
+}
+
+.func-btn:active {
+  box-shadow: 
+    inset 4rpx 4rpx 8rpx #1565c0,
+    inset -4rpx -4rpx 8rpx #64b5f6;
+}
+
+/* 清除按钮 - 红色 */
+.clear-btn {
+  background: linear-gradient(145deg, #ef5350, #c62828);
+  box-shadow: 
+    6rpx 6rpx 12rpx #b71c1c,
+    -6rpx -6rpx 12rpx #ef9a9a;
+  color: #fff;
+}
+
+.clear-btn:active {
+  box-shadow: 
+    inset 4rpx 4rpx 8rpx #b71c1c,
+    inset -4rpx -4rpx 8rpx #ef9a9a;
+}
+
+/* 等号按钮 - 绿色 */
+.equal-btn {
+  background: linear-gradient(145deg, #66bb6a, #388e3c);
+  box-shadow: 
+    6rpx 6rpx 12rpx #2e7d32,
+    -6rpx -6rpx 12rpx #a5d6a7;
+  color: #fff;
+}
+
+.equal-btn:active {
+  box-shadow: 
+    inset 4rpx 4rpx 8rpx #2e7d32,
+    inset -4rpx -4rpx 8rpx #a5d6a7;
+}

@@ -1,0 +1,4 @@
+{
+  "desc": "万能小工具助手小程序",
+  "rules": [{"action": "allow", "page": "*"}]
+}

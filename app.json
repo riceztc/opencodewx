@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/calculator/calculator",
+    "pages/countdown/countdown",
+    "pages/douyin-downloader/douyin-downloader"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#e8e8e8",
+    "navigationBarTitleText": "万能小工具助手",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#d0d0d0"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

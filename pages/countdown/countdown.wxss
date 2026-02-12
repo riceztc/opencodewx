@@ -1,0 +1,198 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #c5c5c5 0%, #b5b5b5 100%);
+  padding: 30rpx;
+}
+
+.input-section {
+  margin-bottom: 30rpx;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+  margin-bottom: 30rpx;
+}
+
+.time-input {
+  width: 140rpx;
+  height: 80rpx;
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.input-label {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #666;
+  text-shadow: 1rpx 1rpx 2rpx rgba(255,255,255,0.5);
+}
+
+.add-btn {
+  width: 100%;
+  height: 90rpx;
+  font-size: 32rpx;
+  background: linear-gradient(145deg, #66bb6a, #388e3c);
+  color: white;
+}
+
+.add-btn:active {
+  box-shadow: 
+    inset 4rpx 4rpx 8rpx #2e7d32,
+    inset -4rpx -4rpx 8rpx #a5d6a7;
+}
+
+.countdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+}
+
+.countdown-item {
+  padding: 30rpx;
+}
+
+.countdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.countdown-label {
+  font-size: 28rpx;
+  color: #555;
+  font-weight: bold;
+}
+
+.delete-btn {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 25rpx;
+  background: linear-gradient(145deg, #ef5350, #c62828);
+  color: white;
+  font-size: 32rpx;
+  line-height: 50rpx;
+  text-align: center;
+  box-shadow: 
+    3rpx 3rpx 6rpx #a0a0a0,
+    -3rpx -3rpx 6rpx #ffffff;
+  border: none;
+  padding: 0;
+}
+
+.delete-btn:active {
+  box-shadow: 
+    inset 2rpx 2rpx 4rpx #b71c1c,
+    inset -2rpx -2rpx 4rpx #ef9a9a;
+}
+
+.countdown-display {
+  background: linear-gradient(145deg, #2c3e50, #1a252f);
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-bottom: 25rpx;
+  box-shadow: 
+    inset 4rpx 4rpx 8rpx #1a252f,
+    inset -4rpx -4rpx 8rpx #3d566e;
+}
+
+.countdown-time {
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #00ff88;
+  font-family: 'Courier New', monospace;
+  text-align: center;
+  display: block;
+  text-shadow: 0 0 20rpx rgba(0, 255, 136, 0.5);
+}
+
+.countdown-time.warning {
+  color: #ff9800;
+  text-shadow: 0 0 20rpx rgba(255, 152, 0, 0.5);
+  animation: blink 1s infinite;
+}
+
+.countdown-time.finished {
+  color: #f44336;
+  text-shadow: 0 0 20rpx rgba(244, 67, 54, 0.5);
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+.countdown-controls {
+  display: flex;
+  gap: 20rpx;
+}
+
+.control-btn {
+  flex: 1;
+  height: 80rpx;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: white;
+  box-shadow: 
+    4rpx 4rpx 8rpx #a0a0a0,
+    -4rpx -4rpx 8rpx #ffffff;
+  transition: all 0.1s ease;
+}
+
+.control-btn::after {
+  border: none;
+}
+
+.control-btn.start {
+  background: linear-gradient(145deg, #42a5f5, #1976d2);
+}
+
+.control-btn.start:active {
+  box-shadow: 
+    inset 3rpx 3rpx 6rpx #1565c0,
+    inset -3rpx -3rpx 6rpx #64b5f6;
+}
+
+.control-btn.pause {
+  background: linear-gradient(145deg, #ffa726, #f57c00);
+}
+
+.control-btn.pause:active {
+  box-shadow: 
+    inset 3rpx 3rpx 6rpx #cc7a00,
+    inset -3rpx -3rpx 6rpx #ffcc80;
+}
+
+.control-btn.reset {
+  background: linear-gradient(145deg, #b0bec5, #78909c);
+}
+
+.control-btn.reset:active {
+  box-shadow: 
+    inset 3rpx 3rpx 6rpx #607d8b,
+    inset -3rpx -3rpx 6rpx #cfd8dc;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+}
+
+.empty-text {
+  font-size: 36rpx;
+  color: #888;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-subtext {
+  font-size: 28rpx;
+  color: #aaa;
+}

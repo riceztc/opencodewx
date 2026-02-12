@@ -1,0 +1,97 @@
+<view class="container">
+  <!-- 用户信息显示卡片 -->
+  <view class="user-card skeuo-card" bindtap="showUserInfoModal" wx:if="{{hasUserInfo}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"/>
+    <view class="nickname-wrapper">
+      <text class="nickname-text">{{userInfo.nickName}}</text>
+      <text class="edit-hint">点击编辑</text>
+    </view>
+  </view>
+
+  <!-- 未设置用户信息时的提示卡片 -->
+  <view class="user-card skeuo-card not-set" bindtap="showUserInfoModal" wx:if="{{!hasUserInfo}}">
+    <view class="avatar-placeholder">
+      <text class="avatar-icon">👤</text>
+    </view>
+    <view class="nickname-wrapper">
+      <text class="nickname-placeholder">点击设置头像和昵称</text>
+    </view>
+  </view>
+
+  <view class="page-title">万能小工具助手</view>
+  
+  <view class="tools-grid">
+    <!-- 计算器工具 -->
+    <view class="tool-item" bindtap="goToCalculator">
+      <view class="tool-icon calculator-icon">
+        <text class="icon-text">🧮</text>
+      </view>
+      <view class="tool-name">科学计算器</view>
+      <view class="tool-desc">支持复杂运算</view>
+    </view>
+    
+    <!-- 倒计时工具 -->
+    <view class="tool-item" bindtap="goToCountdown">
+      <view class="tool-icon countdown-icon">
+        <text class="icon-text">⏱️</text>
+      </view>
+      <view class="tool-name">多组倒计时</view>
+      <view class="tool-desc">同时多个计时</view>
+    </view>
+    
+    <!-- 抖音视频下载工具 -->
+    <view class="tool-item" bindtap="goToDouyinDownloader">
+      <view class="tool-icon douyin-icon">
+        <text class="icon-text">🎵</text>
+      </view>
+      <view class="tool-name">抖音下载</view>
+      <view class="tool-desc">视频去水印下载</view>
+    </view>
+    
+    <!-- 预留位置 - 更多工具 -->
+    <view class="tool-item placeholder">
+      <view class="tool-icon placeholder-icon">
+        <text class="icon-text">+</text>
+      </view>
+      <view class="tool-name">更多工具</view>
+      <view class="tool-desc">敬请期待</view>
+    </view>
+  </view>
+  
+  <view class="footer">
+    <text class="footer-text">v1.0.0 · 实用工具集合</text>
+  </view>
+
+  <!-- 用户信息设置弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal"></view>
+  <view class="user-info-modal" wx:if="{{showModal}}">
+    <view class="modal-header">
+      <text class="modal-title">设置个人信息</text>
+    </view>
+    
+    <view class="modal-body">
+      <!-- 头像选择 -->
+      <button class="avatar-choose-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image class="modal-avatar" src="{{tempUserInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"/>
+        <text class="avatar-tip">点击更换头像</text>
+      </button>
+      
+      <!-- 昵称输入 -->
+      <view class="nickname-input-wrapper">
+        <text class="input-label">昵称</text>
+        <input 
+          type="nickname" 
+          class="modal-nickname-input" 
+          placeholder="请输入昵称"
+          value="{{tempUserInfo.nickName}}"
+          bindblur="onNickNameInput"
+        />
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <button class="modal-btn cancel" bindtap="hideModal">取消</button>
+      <button class="modal-btn confirm" bindtap="saveUserInfo">确定</button>
+    </view>
+  </view>
+</view>

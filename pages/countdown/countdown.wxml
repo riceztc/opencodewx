@@ -1,0 +1,62 @@
+<view class="container">
+  <!-- 添加倒计时输入区 -->
+  <view class="input-section">
+    <view class="input-group">
+      <input class="time-input skeuo-input" 
+             type="number" 
+             placeholder="时" 
+             value="{{inputHours}}"
+             bindinput="onInputHours"/>
+      <text class="input-label">:</text>
+      <input class="time-input skeuo-input" 
+             type="number" 
+             placeholder="分" 
+             value="{{inputMinutes}}"
+             bindinput="onInputMinutes"/>
+      <text class="input-label">:</text>
+      <input class="time-input skeuo-input" 
+             type="number" 
+             placeholder="秒" 
+             value="{{inputSeconds}}"
+             bindinput="onInputSeconds"/>
+    </view>
+    <button class="skeuo-btn add-btn" bindtap="addCountdown">添加倒计时</button>
+  </view>
+
+  <!-- 倒计时列表 -->
+  <view class="countdown-list">
+    <block wx:for="{{countdowns}}" wx:key="id">
+      <view class="countdown-item skeuo-card">
+        <view class="countdown-header">
+          <text class="countdown-label">倒计时 {{index + 1}}</text>
+          <button class="delete-btn" bindtap="deleteCountdown" data-id="{{item.id}}">×</button>
+        </view>
+        
+        <view class="countdown-display">
+          <text class="countdown-time {{item.remaining <= 10 && item.remaining > 0 ? 'warning' : ''}} {{item.remaining === 0 ? 'finished' : ''}}">
+            {{item.displayTime}}
+          </text>
+        </view>
+        
+        <view class="countdown-controls">
+          <button class="control-btn {{item.isRunning ? 'pause' : 'start'}}" 
+                  bindtap="toggleCountdown" 
+                  data-id="{{item.id}}">
+            {{item.isRunning ? '暂停' : '开始'}}
+          </button>
+          <button class="control-btn reset" 
+                  bindtap="resetCountdown" 
+                  data-id="{{item.id}}">
+            重置
+          </button>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{countdowns.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无倒计时</text>
+      <text class="empty-subtext">点击上方按钮添加</text>
+    </view>
+  </view>
+</view>

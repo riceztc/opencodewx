@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="display-screen">
+    <view class="expression">{{expression}}</view>
+    <view class="result">{{result}}</view>
+  </view>
+  
+  <view class="keypad">
+    <!-- 科学计算按钮行 -->
+    <view class="row scientific-row">
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="sin">sin</button>
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="cos">cos</button>
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="tan">tan</button>
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="log">log</button>
+    </view>
+    <view class="row scientific-row">
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="ln">ln</button>
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="sqrt">√</button>
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="pow">x^y</button>
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="pi">π</button>
+    </view>
+    
+    <!-- 主键盘 -->
+    <view class="row">
+      <button class="calc-btn clear-btn" bindtap="onClear">C</button>
+      <button class="calc-btn clear-btn" bindtap="onBackspace">⌫</button>
+      <button class="calc-btn operator-btn" bindtap="onOperator" data-op="%">%</button>
+      <button class="calc-btn operator-btn" bindtap="onOperator" data-op="/">÷</button>
+    </view>
+    
+    <view class="row">
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="7">7</button>
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="8">8</button>
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="9">9</button>
+      <button class="calc-btn operator-btn" bindtap="onOperator" data-op="*">×</button>
+    </view>
+    
+    <view class="row">
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="4">4</button>
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="5">5</button>
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="6">6</button>
+      <button class="calc-btn operator-btn" bindtap="onOperator" data-op="-">−</button>
+    </view>
+    
+    <view class="row">
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="1">1</button>
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="2">2</button>
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="3">3</button>
+      <button class="calc-btn operator-btn" bindtap="onOperator" data-op="+">+</button>
+    </view>
+    
+    <view class="row">
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num="0">0</button>
+      <button class="calc-btn number-btn" bindtap="onNumber" data-num=".">.</button>
+      <button class="calc-btn func-btn" bindtap="onFunc" data-func="bracket">( )</button>
+      <button class="calc-btn equal-btn" bindtap="onCalculate">=</button>
+    </view>
+  </view>
+</view>

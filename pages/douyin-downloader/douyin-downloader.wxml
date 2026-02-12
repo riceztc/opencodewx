@@ -1,0 +1,58 @@
+<view class="container">
+  <!-- 免责声明 -->
+  <view class="warning-box skeuo-card">
+    <text class="warning-icon">⚠️</text>
+    <text class="warning-text">仅供个人学习使用，请遵守版权法规，禁止用于商业用途。</text>
+  </view>
+  
+  <!-- 输入区域 -->
+  <view class="input-section skeuo-card">
+    <textarea class="link-input skeuo-input" 
+              placeholder="粘贴抖音视频分享链接...&#10;支持格式：&#10;• v.douyin.com/xxxxx（短链）&#10;• www.douyin.com/video/xxxxx（长链）" 
+              bindinput="onInputLink"
+              value="{{inputLink}}"/>
+  </view>
+  
+  <!-- 解析按钮 -->
+  <button class="skeuo-btn download-btn {{isLoading ? 'loading' : ''}}" bindtap="startDownload" disabled="{{isLoading}}">
+    <text wx:if="{{!isLoading}}">🔍 解析并下载</text>
+    <text wx:if="{{isLoading}}">⏳ {{loadingText}}</text>
+  </button>
+  
+  <!-- 进度条 -->
+  <view class="progress-section" wx:if="{{showProgress}}">
+    <view class="progress-bar-container">
+      <view class="progress-bar" style="width: {{progress}}%"></view>
+    </view>
+    <text class="progress-text">{{progressText}}</text>
+  </view>
+  
+  <!-- 使用步骤 -->
+  <view class="steps-section skeuo-card">
+    <text class="steps-title">使用步骤</text>
+    <view class="step-item">
+      <text class="step-num">1️⃣</text>
+      <text class="step-text">打开抖音APP，找到想下载的视频</text>
+    </view>
+    <view class="step-item">
+      <text class="step-num">2️⃣</text>
+      <text class="step-text">点击"分享"按钮</text>
+    </view>
+    <view class="step-item">
+      <text class="step-num">3️⃣</text>
+      <text class="step-text">选择"复制链接"</text>
+    </view>
+    <view class="step-item">
+      <text class="step-num">4️⃣</text>
+      <text class="step-text">返回本页面，粘贴链接并点击下载</text>
+    </view>
+  </view>
+  
+  <!-- 视频预览 -->
+  <view class="video-preview" wx:if="{{videoUrl}}">
+    <video class="preview-video" src="{{videoUrl}}" poster="{{videoCover}}" controls></video>
+    <view class="video-info">
+      <text class="video-title">{{videoTitle}}</text>
+    </view>
+  </view>
+</view>
